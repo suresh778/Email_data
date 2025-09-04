@@ -1,0 +1,31 @@
+import com.opencsv.CSVReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class ReadCSVExample {
+    public static void main(String[] args) {
+        String filePath = "Sample_Support_Emails_Dataset.csv"; // update path if needed
+
+        try (CSVReader reader = new CSVReader(new FileReader(filePath))) {
+            String[] nextLine;
+            int lineNum = 0;
+
+            while ((nextLine = reader.readNext()) != null) {
+                if (lineNum == 0) {
+                    // Skip header
+                    System.out.println("Headers: ");
+                } else {
+                    // Print row data
+                    System.out.println("Sender: " + nextLine[0]);
+                    System.out.println("Subject: " + nextLine[1]);
+                    System.out.println("Body: " + nextLine[2]);
+                    System.out.println("Sent Date: " + nextLine[3]);
+                    System.out.println("-----------------------------------");
+                }
+                lineNum++;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
